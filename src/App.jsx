@@ -17,10 +17,11 @@ export default function App() {
   const [isGameActive, setIsGameActive] = useState(true)
 
   const activeMotion = isGameActive ? motionValue : 0
-  const HIDE_DEBUG_PANEL = false 
+  const isSmallScreen = typeof window !== 'undefined' && window.innerWidth < 768
+  const HIDE_DEBUG_PANEL = isSmallScreen
 
   return (
-    <>
+    <div style={{ width: '100vw', height: '100dvh', minHeight: '100%', position: 'relative', touchAction: 'none' }}>
       <Leva hidden={HIDE_DEBUG_PANEL} />
       
       {/* 2. PASS THE STATE AND THE TOGGLE FUNCTION TO THE UI */}
@@ -45,6 +46,6 @@ export default function App() {
           <SceneModels />
         </Suspense>
       </Canvas>
-    </>
+    </div>
   )
 }

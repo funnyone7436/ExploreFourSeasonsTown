@@ -1,5 +1,106 @@
 html, body, #root {
   height: 100%;
   margin: 0;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 * { box-sizing: border-box; }
+
+.efst-spin-wrap {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 9999;
+}
+
+.efst-spin-btn {
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s;
+  user-select: none;
+}
+
+.efst-title-card {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.4;
+  user-select: none;
+  pointer-events: none;
+}
+
+.efst-title-main {
+  font-size: 18px;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.efst-title-sub {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 4px;
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.efst-source-card {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 1000;
+  user-select: none;
+}
+
+@media (max-width: 767px) {
+  .efst-spin-wrap {
+    top: calc(12px + env(safe-area-inset-top));
+    left: 12px;
+  }
+  .efst-spin-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .efst-source-card {
+    top: calc(12px + env(safe-area-inset-top));
+    bottom: auto;
+    right: 12px;
+    font-size: 12px;
+    text-align: right;
+  }
+  .efst-title-card {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    padding: 8px 16px;
+    max-width: calc(100vw - 24px);
+    width: max-content;
+  }
+  .efst-title-main {
+    font-size: clamp(14px, 4.2vw, 18px);
+  }
+  .efst-title-sub {
+    font-size: 11px;
+  }
+}
